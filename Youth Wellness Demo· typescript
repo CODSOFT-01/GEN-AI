@@ -1,0 +1,97 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Smile, Heart, Brain, Music } from "lucide-react";
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 p-6">
+      <div className="max-w-5xl mx-auto text-center">
+        {/* Title Section */}
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl font-bold text-purple-700 mb-2"
+        >
+          Generative AI for Youth Mental Wellness
+        </motion.h1>
+        <p className="text-gray-600 mb-10">
+          Empowering youth with AI-driven emotional support
+        </p>
+
+        {/* Problem Section */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="grid md:grid-cols-3 gap-6 mb-12"
+        >
+          <Card className="shadow-xl">
+            <CardContent className="p-6">
+              <Brain className="w-10 h-10 text-purple-500 mb-4 mx-auto" />
+              <h3 className="text-lg font-semibold mb-2">The Problem</h3>
+              <p className="text-gray-600 text-sm">
+                Rising stress, anxiety, and depression among youth. Limited access to counselors and high stigma.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-xl">
+            <CardContent className="p-6">
+              <Smile className="w-10 h-10 text-green-500 mb-4 mx-auto" />
+              <h3 className="text-lg font-semibold mb-2">Our Solution</h3>
+              <p className="text-gray-600 text-sm">
+                An empathetic AI companion providing 24/7 support, personalized coping strategies, and mindfulness tools.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-xl">
+            <CardContent className="p-6">
+              <Music className="w-10 h-10 text-blue-500 mb-4 mx-auto" />
+              <h3 className="text-lg font-semibold mb-2">Creative Healing</h3>
+              <p className="text-gray-600 text-sm">
+                AI-generated art, music, and poetry to help youth express feelings safely and creatively.
+              </p>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* USP Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="bg-white rounded-2xl shadow-lg p-8 mb-12"
+        >
+          <h2 className="text-2xl font-bold text-purple-600 mb-4">
+            Unique Selling Proposition (USP)
+          </h2>
+          <ul className="text-gray-700 space-y-2 text-left max-w-md mx-auto">
+            <li>✔ Always available – 24/7 support</li>
+            <li>✔ Private & stigma-free conversations</li>
+            <li>✔ Personalized coping guidance</li>
+            <li>✔ Creative healing through AI art & music</li>
+            <li>✔ Early risk detection & smart alerts</li>
+          </ul>
+        </motion.div>
+
+        {/* CTA Section */}
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="text-center"
+        >
+          <h3 className="text-xl font-semibold mb-4 text-gray-800">
+            Shaping a future where every young mind has a safe space to heal, express, and grow.
+          </h3>
+          <Button className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-2xl shadow-lg">
+            Try Demo
+          </Button>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
